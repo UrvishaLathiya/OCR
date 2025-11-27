@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Comparison Tool</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>PDF Comparison Tool</h1>
+        <form id="compare-form">
+            <div class="upload-group">
+                <label>PDF A</label>
+                <input type="file" id="pdfA" name="pdf_a" accept="application/pdf" required />
+            </div>
+            <div class="upload-group">
+                <label>PDF B</label>
+                <input type="file" id="pdfB" name="pdf_b" accept="application/pdf" required />
+            </div>
+            <div class="row">
+                <label>Language</label>
+                <select id="language" name="language">
+                    <option value="eng" selected>English</option>
+                    <option value="deu">German</option>
+                    <option value="fra">French</option>
+                    <option value="spa">Spanish</option>
+                    <option value="hin">Hindi</option>
+                </select>
+            </div>
+            <div class="row">
+                <label>Fast mode</label>
+                <input type="checkbox" id="fast" checked />
+                <small>Faster extraction (lighter OCR). Uncheck for higher accuracy.</small>
+            </div>
+            <div class="row weights">
+                <label>Scoring Weights</label>
+                <div class="weights-grid">
+                    <div>
+                        <div>Completeness (%)</div>
+                        <input id="w-completeness" type="number" min="0" max="100" step="5" value="50" />
+                    </div>
+                    <div>
+                        <div>Clarity (%)</div>
+                        <input id="w-clarity" type="number" min="0" max="100" step="5" value="30" />
+                    </div>
+                    <div>
+                        <div>Consistency (%)</div>
+                        <input id="w-consistency" type="number" min="0" max="100" step="5" value="20" />
+                    </div>
+                </div>
+                <small>Weights are normalized automatically.</small>
+            </div>
+            <button type="submit">Compare</button>
+        </form>
+        <div id="progress" class="progress hidden">
+            <div class="spinner"></div>
+            <div class="status">Processing PDFs with OCR and AI models...</div>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <div id="results" class="results hidden">
+            <div class="summary">
+                <h2>Summary</h2>
+                <div class="metrics">
+                    <div><strong>Similarity</strong>: <span id="similarity">0%</span></div>
+                    <div><strong>Changes</strong>: <span id="changes-count">0</span></div>
+                    <div><strong>Recommended</strong>: <span id="recommended">-</span></div>
+                </div>
+                <div class="scores">
+                    <h3>Scores</h3>
+                    <div class="score-table">
+                        <div class="score-col">
+                            <h4>PDF A</h4>
+                            <div>Completeness: <span id="a-complete">-</span></div>
+                            <div>Clarity: <span id="a-clarity">-</span></div>
+                            <div>Consistency: <span id="a-consistency">-</span></div>
+                            <div>Total: <span id="a-total">-</span></div>
+                        </div>
+                        <div class="score-col">
+                            <h4>PDF B</h4>
+                            <div>Completeness: <span id="b-complete">-</span></div>
+                            <div>Clarity: <span id="b-clarity">-</span></div>
+                            <div>Consistency: <span id="b-consistency">-</span></div>
+                            <div>Total: <span id="b-total">-</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="side-by-side">
+                <div>
+                    <h3>PDF A</h3>
+                    <pre id="textA"></pre>
+                </div>
+                <div>
+                    <h3>PDF B</h3>
+                    <pre id="textB"></pre>
+                </div>
+            </div>
+            <div class="visual-diff">
+                <h2>Visual Diff</h2>
+                <div class="legend">
+                    <span class="lg green">🟩 Added</span>
+                    <span class="lg red">🟥 Removed</span>
+                    <span class="lg yellow">🟨 Modified</span>
+                </div>
+                <div id="htmlDiff" class="html-diff"></div>
+                <button id="downloadReport" class="btn-secondary">Download Report (PDF)</button>
+                <button id="genVisual" class="btn-secondary" type="button">Generate Visual Diff (OCR-based)</button>
+                <button id="genAIVisual" class="btn-secondary" type="button">Generate AI Visual Diff (OpenRouter)</button>
+            </div>
+            <div class="ai-comparisons hidden">
+                <h2>AI Model Comparisons</h2>
+                <div id="aiResults" class="ai-results-grid">
+                    <!-- AI results will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+    <noscript>Please enable JavaScript to use this tool.</noscript>
+    <footer class="footer">Powered by OCR.space</footer>
+</body>
+<!-- Minimal, clean UI; better UX can be layered later. -->
+</html>
+
+
